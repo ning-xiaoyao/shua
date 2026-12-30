@@ -1,0 +1,41 @@
+{
+  "id": "my_subject_2026",
+  "title": "我的期末题库",
+  "subject": "科目名称",
+  "description": "在这里填写题库说明",
+  "version": 1,
+  "questions": [
+    {
+      "id": "q001",
+      "chapter": "第一章",
+      "type": "single",
+      "stem": "这里填写单选题题干？",
+      "options": [
+        { "key": "A", "text": "选项一" },
+        { "key": "B", "text": "选项二" },
+        { "key": "C", "text": "选项三" },
+        { "key": "D", "text": "选项四" }
+      ],
+      "answer": "A",
+      "analysis": "这里填写答案解析。",
+      "tags": ["示例"]
+    },
+    {
+      "id": "q002",
+      "chapter": "第一章",
+      "type": "multiple",
+      "stem": "这里填写多选题题干？",
+      "options": ["选项一", "选项二", "选项三", "选项四"],
+      "answer": ["A", "C"],
+      "analysis": "多选题答案使用数组。"
+    },
+    {
+      "id": "q003",
+      "chapter": "第二章",
+      "type": "truefalse",
+      "stem": "这里填写判断题题干。",
+      "answer": true,
+      "analysis": "判断题可省略选项，答案 true 表示正确，false 表示错误。"
+    }
+  ]
+}

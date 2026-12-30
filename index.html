@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="shua" />
+    <meta name="description" content="shua——无需账号、无需服务器，装在手机里的离线刷题本。" />
+    <meta name="color-scheme" content="light" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>shua · 离线刷题本</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <a class="brand" href="#home" aria-label="shua 首页">
+          <span class="brand-mark" aria-hidden="true">刷</span>
+          <span><strong>shua</strong><small>把每一题，变成得分点</small></span>
+        </a>
+        <nav class="side-nav">
+          <button class="nav-item active" data-route="home"><span data-icon="home"></span>首页</button>
+          <button class="nav-item" data-route="practice"><span data-icon="edit"></span>开始刷题</button>
+          <button class="nav-item" data-route="review"><span data-icon="bookmark"></span>错题与收藏</button>
+          <button class="nav-item" data-route="banks"><span data-icon="library"></span>我的题库</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="local-note"><span class="status-dot"></span><div><strong>数据只在本机</strong><small>无需登录，离线也能刷</small></div></div>
+          <button class="text-button" data-action="open-data"><span data-icon="settings"></span>数据与备份</button>
+        </div>
+      </aside>
+
+      <header class="mobile-header">
+        <a class="brand" href="#home"><span class="brand-mark">刷</span><strong>shua</strong></a>
+        <button class="icon-button" data-action="open-data" aria-label="数据与备份"><span data-icon="settings"></span></button>
+      </header>
+
+      <main id="app" class="main-content" tabindex="-1"></main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="nav-item active" data-route="home"><span data-icon="home"></span><small>首页</small></button>
+        <button class="nav-item" data-route="practice"><span data-icon="edit"></span><small>刷题</small></button>
+        <button class="nav-item" data-route="review"><span data-icon="bookmark"></span><small>错题</small></button>
+        <button class="nav-item" data-route="banks"><span data-icon="library"></span><small>题库</small></button>
+      </nav>
+    </div>
+
+    <dialog id="data-dialog" class="modal">
+      <div class="modal-head"><div><p class="eyebrow">LOCAL FIRST</p><h2>数据与备份</h2></div><button class="icon-button" data-action="close-data" aria-label="关闭"><span data-icon="close"></span></button></div>
+      <p class="muted">题目、答题记录和收藏都保存在当前浏览器中。建议定期导出备份。</p>
+      <div class="data-actions">
+        <button class="action-row" data-action="export-backup"><span data-icon="download"></span><span><strong>导出学习备份</strong><small>包含题库、进度、错题与收藏</small></span><span data-icon="chevron"></span></button>
+        <button class="action-row" data-action="import-backup"><span data-icon="upload"></span><span><strong>恢复学习备份</strong><small>从之前导出的备份文件恢复</small></span><span data-icon="chevron"></span></button>
+      </div>
+      <div class="storage-info" id="storage-info">正在计算本地数据大小…</div>
+      <button class="danger-link" data-action="reset-progress">清空当前题库的答题记录</button>
+      <div class="offline-tip"><span data-icon="info"></span><p>清除浏览器网站数据会删除本机记录，请先备份。离线功能需要在首次打开后完成缓存。</p></div>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="modal confirm-modal">
+      <div class="confirm-icon"><span data-icon="alert"></span></div>
+      <h2 id="confirm-title">请确认</h2>
+      <p id="confirm-message" class="muted"></p>
+      <div class="modal-buttons"><button class="button secondary" data-action="cancel-confirm">取消</button><button class="button danger" id="confirm-button">确认</button></div>
+    </dialog>
+
+    <dialog id="import-dialog" class="modal import-modal">
+      <div class="modal-head"><div><p class="eyebrow">IMPORT</p><h2>导入题库</h2></div><button class="icon-button" data-action="cancel-import" aria-label="关闭"><span data-icon="close"></span></button></div>
+      <div id="import-dialog-body"></div>
+      <div class="modal-buttons"><button class="button secondary" data-action="cancel-import">取消</button><button class="button primary" data-action="confirm-import">导入题库</button></div>
+    </dialog>
+
+    <input type="file" id="bank-file-input" accept=".json,.docx,.pdf,.txt,.text,.md,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden />
+    <input type="file" id="backup-file-input" accept=".json,application/json" hidden />
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script src="./src/native/android.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
